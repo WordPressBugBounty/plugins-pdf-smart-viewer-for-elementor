@@ -1,0 +1,52 @@
+/* Admin Styles for PDF Smart Viewer for Elementor */
+
+.pdfsmvif-admin-container {
+    display: flex;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.pdfsmvif-admin-main {
+    flex: 1;
+    background: #fff;
+    padding: 20px;
+    border: 1px solid #ccd0d4;
+    border-radius: 4px;
+}
+
+.pdfsmvif-admin-sidebar {
+    width: 300px;
+}
+
+.pdfsmvif-admin-box {
+    background: #fff;
+    border: 1px solid #ccd0d4;
+    border-radius: 4px;
+    padding: 15px;
+    margin-bottom: 20px;
+}
+
+.pdfsmvif-admin-box h3 {
+    margin-top: 0;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+}
+
+.pdfsmvif-admin-box ul {
+    margin: 0;
+    padding-left: 20px;
+}
+
+.pdfsmvif-admin-box li {
+    margin-bottom: 5px;
+}
+
+@media (max-width: 768px) {
+    .pdfsmvif-admin-container {
+        flex-direction: column;
+    }
+    
+    .pdfsmvif-admin-sidebar {
+        width: 100%;
+    }
+} 

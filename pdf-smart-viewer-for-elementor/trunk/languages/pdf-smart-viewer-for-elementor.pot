@@ -1,0 +1,373 @@
+# Copyright (C) 2025 Deknows
+# This file is distributed under the GPL v2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: PDF Smart Viewer for Elementor 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/elementor-pdf-viewer\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2025-07-04T14:23:24+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.11.0\n"
+"X-Domain: pdf-smart-viewer-for-elementor\n"
+
+#. Plugin Name of the plugin
+#: pdf-smart-viewer-elementor.php
+#: pdf-smart-viewer-elementor.php:94
+#: widgets/pdf-smart-viewer-widget.php:27
+msgid "PDF Smart Viewer for Elementor"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: pdf-smart-viewer-elementor.php
+msgid "https://deknows.com/pdf-smart-viewer-elementor"
+msgstr ""
+
+#. Description of the plugin
+#: pdf-smart-viewer-elementor.php
+msgid "A powerful and customizable PDF viewer widget for Elementor with advanced features like zoom controls, fullscreen mode, download options, and responsive design."
+msgstr ""
+
+#. Author of the plugin
+#: pdf-smart-viewer-elementor.php
+msgid "Deknows"
+msgstr ""
+
+#. Author URI of the plugin
+#: pdf-smart-viewer-elementor.php
+msgid "https://deknows.com"
+msgstr ""
+
+#: admin/admin-page.php:24
+msgid "Settings saved successfully!"
+msgstr ""
+
+#: admin/admin-page.php:39
+#: pdf-smart-viewer-elementor.php:159
+msgid "PDF Smart Viewer Settings"
+msgstr ""
+
+#: admin/admin-page.php:49
+msgid "Default Zoom Level"
+msgstr ""
+
+#: admin/admin-page.php:53
+msgid "25%"
+msgstr ""
+
+#: admin/admin-page.php:54
+msgid "50%"
+msgstr ""
+
+#: admin/admin-page.php:55
+msgid "75%"
+msgstr ""
+
+#: admin/admin-page.php:56
+msgid "100%"
+msgstr ""
+
+#: admin/admin-page.php:57
+msgid "125%"
+msgstr ""
+
+#: admin/admin-page.php:58
+msgid "150%"
+msgstr ""
+
+#: admin/admin-page.php:59
+msgid "200%"
+msgstr ""
+
+#: admin/admin-page.php:61
+msgid "Default zoom level when the PDF viewer loads."
+msgstr ""
+
+#: admin/admin-page.php:67
+msgid "Default Height"
+msgstr ""
+
+#: admin/admin-page.php:71
+msgid "Default height for the PDF viewer (e.g., 600px, 80vh)."
+msgstr ""
+
+#: admin/admin-page.php:76
+msgid "Default Features"
+msgstr ""
+
+#: admin/admin-page.php:81
+msgid "Enable download button by default"
+msgstr ""
+
+#: admin/admin-page.php:86
+msgid "Enable fullscreen button by default"
+msgstr ""
+
+#: admin/admin-page.php:91
+msgid "Enable print button by default"
+msgstr ""
+
+#: admin/admin-page.php:96
+msgid "Enable zoom controls by default"
+msgstr ""
+
+#: admin/admin-page.php:101
+msgid "Show page information by default"
+msgstr ""
+
+#: admin/admin-page.php:109
+msgid "Save Settings"
+msgstr ""
+
+#: admin/admin-page.php:126
+msgid "Plugin Information"
+msgstr ""
+
+#: admin/admin-page.php:127
+msgid "Version:"
+msgstr ""
+
+#: admin/admin-page.php:128
+msgid "Author:"
+msgstr ""
+
+#: admin/admin-page.php:129
+msgid "Requires:"
+msgstr ""
+
+#: admin/admin-page.php:133
+msgid "Features"
+msgstr ""
+
+#: admin/admin-page.php:135
+msgid "Advanced zoom controls"
+msgstr ""
+
+#: admin/admin-page.php:136
+msgid "Fullscreen mode"
+msgstr ""
+
+#: admin/admin-page.php:137
+msgid "Download functionality"
+msgstr ""
+
+#: admin/admin-page.php:138
+msgid "Print support"
+msgstr ""
+
+#: admin/admin-page.php:139
+msgid "Keyboard navigation"
+msgstr ""
+
+#: admin/admin-page.php:140
+msgid "Responsive design"
+msgstr ""
+
+#: admin/admin-page.php:141
+msgid "Dark mode support"
+msgstr ""
+
+#: admin/admin-page.php:142
+msgid "Accessibility features"
+msgstr ""
+
+#: admin/admin-page.php:147
+msgid "Support"
+msgstr ""
+
+#: admin/admin-page.php:148
+msgid "Need help? Visit our documentation or contact support."
+msgstr ""
+
+#: admin/admin-page.php:149
+msgid "Visit Website"
+msgstr ""
+
+#: pdf-smart-viewer-elementor.php:93
+msgid "\"%1$s\" requires \"%2$s\" to be installed and activated."
+msgstr ""
+
+#: pdf-smart-viewer-elementor.php:95
+msgid "Elementor"
+msgstr ""
+
+#: pdf-smart-viewer-elementor.php:160
+msgid "PDF Smart Viewer"
+msgstr ""
+
+#: widgets/pdf-smart-viewer-widget.php:55
+msgid "Content"
+msgstr ""
+
+#: widgets/pdf-smart-viewer-widget.php:63
+msgid "PDF Source"
+msgstr ""
+
+#: widgets/pdf-smart-viewer-widget.php:67
+msgid "URL"
+msgstr ""
+
+#: widgets/pdf-smart-viewer-widget.php:68
+msgid "Upload File"
+msgstr ""
+
+#: widgets/pdf-smart-viewer-widget.php:76
+msgid "PDF File URL"
+msgstr ""
+
+#: widgets/pdf-smart-viewer-widget.php:90
+msgid "Upload PDF File"
+msgstr ""
+
+#: widgets/pdf-smart-viewer-widget.php:102
+msgid "Initial Zoom Level"
+msgstr ""
+
+#: widgets/pdf-smart-viewer-widget.php:122
+msgid "Show Controls"
+msgstr ""
+
+#: widgets/pdf-smart-viewer-widget.php:124
+#: widgets/pdf-smart-viewer-widget.php:136
+#: widgets/pdf-smart-viewer-widget.php:151
+#: widgets/pdf-smart-viewer-widget.php:166
+#: widgets/pdf-smart-viewer-widget.php:181
+#: widgets/pdf-smart-viewer-widget.php:196
+msgid "Show"
+msgstr ""
+
+#: widgets/pdf-smart-viewer-widget.php:125
+#: widgets/pdf-smart-viewer-widget.php:137
+#: widgets/pdf-smart-viewer-widget.php:152
+#: widgets/pdf-smart-viewer-widget.php:167
+#: widgets/pdf-smart-viewer-widget.php:182
+#: widgets/pdf-smart-viewer-widget.php:197
+msgid "Hide"
+msgstr ""
+
+#: widgets/pdf-smart-viewer-widget.php:134
+msgid "Show Zoom Controls"
+msgstr ""
+
+#: widgets/pdf-smart-viewer-widget.php:149
+msgid "Show Fullscreen Button"
+msgstr ""
+
+#: widgets/pdf-smart-viewer-widget.php:164
+msgid "Show Download Button"
+msgstr ""
+
+#: widgets/pdf-smart-viewer-widget.php:179
+msgid "Show Print Button"
+msgstr ""
+
+#: widgets/pdf-smart-viewer-widget.php:194
+msgid "Show Page Information"
+msgstr ""
+
+#: widgets/pdf-smart-viewer-widget.php:212
+msgid "Container"
+msgstr ""
+
+#: widgets/pdf-smart-viewer-widget.php:220
+msgid "Height"
+msgstr ""
+
+#: widgets/pdf-smart-viewer-widget.php:254
+msgid "Background"
+msgstr ""
+
+#: widgets/pdf-smart-viewer-widget.php:264
+#: widgets/pdf-smart-viewer-widget.php:437
+msgid "Border"
+msgstr ""
+
+#: widgets/pdf-smart-viewer-widget.php:272
+#: widgets/pdf-smart-viewer-widget.php:446
+msgid "Border Radius"
+msgstr ""
+
+#: widgets/pdf-smart-viewer-widget.php:285
+msgid "Box Shadow"
+msgstr ""
+
+#: widgets/pdf-smart-viewer-widget.php:293
+#: widgets/pdf-smart-viewer-widget.php:347
+#: widgets/pdf-smart-viewer-widget.php:458
+msgid "Padding"
+msgstr ""
+
+#: widgets/pdf-smart-viewer-widget.php:308
+msgid "Controls"
+msgstr ""
+
+#: widgets/pdf-smart-viewer-widget.php:316
+#: widgets/pdf-smart-viewer-widget.php:379
+#: widgets/pdf-smart-viewer-widget.php:410
+msgid "Background Color"
+msgstr ""
+
+#: widgets/pdf-smart-viewer-widget.php:328
+msgid "Typography"
+msgstr ""
+
+#: widgets/pdf-smart-viewer-widget.php:336
+#: widgets/pdf-smart-viewer-widget.php:390
+#: widgets/pdf-smart-viewer-widget.php:421
+msgid "Text Color"
+msgstr ""
+
+#: widgets/pdf-smart-viewer-widget.php:362
+msgid "Buttons"
+msgstr ""
+
+#: widgets/pdf-smart-viewer-widget.php:372
+msgid "Normal"
+msgstr ""
+
+#: widgets/pdf-smart-viewer-widget.php:403
+msgid "Hover"
+msgstr ""
+
+#: widgets/pdf-smart-viewer-widget.php:482
+msgid "Please provide a PDF file URL or upload a PDF file."
+msgstr ""
+
+#: widgets/pdf-smart-viewer-widget.php:510
+msgid "Loading PDF..."
+msgstr ""
+
+#: widgets/pdf-smart-viewer-widget.php:513
+msgid "Error loading PDF. Please check the URL or file."
+msgstr ""
+
+#: widgets/pdf-smart-viewer-widget.php:521
+msgid "Zoom Out"
+msgstr ""
+
+#: widgets/pdf-smart-viewer-widget.php:525
+msgid "Zoom In"
+msgstr ""
+
+#: widgets/pdf-smart-viewer-widget.php:532
+msgid "Previous Page"
+msgstr ""
+
+#: widgets/pdf-smart-viewer-widget.php:542
+msgid "Next Page"
+msgstr ""
+
+#: widgets/pdf-smart-viewer-widget.php:549
+msgid "Fullscreen"
+msgstr ""
+
+#: widgets/pdf-smart-viewer-widget.php:555
+msgid "Download PDF"
+msgstr ""
+
+#: widgets/pdf-smart-viewer-widget.php:561
+msgid "Print PDF"
+msgstr ""
