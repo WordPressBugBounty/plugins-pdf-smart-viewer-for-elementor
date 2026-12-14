@@ -488,8 +488,8 @@ class PDFSMVIF_PDF_Smart_Viewer_Widget extends Widget_Base {
      */
     private function is_remote_url($url) {
         $site_url = home_url();
-        $parsed_url = parse_url($url);
-        $parsed_site_url = parse_url($site_url);
+        $parsed_url = wp_parse_url($url);
+        $parsed_site_url = wp_parse_url($site_url);
         
         // Check if it's a different domain
         if (isset($parsed_url['host']) && isset($parsed_site_url['host'])) {
@@ -569,6 +569,8 @@ class PDFSMVIF_PDF_Smart_Viewer_Widget extends Widget_Base {
      * Check if URL is from a known cloud storage service or trusted domain
      */
     private function is_cloud_storage_url($url) {
+        // Host names matched against the PDF URL. Nothing is loaded from these domains.
+        // phpcs:disable PluginCheck.CodeAnalysis.Offloading.OffloadedContent
         $trusted_domains = array(
             // Cloud storage services
             'digitaloceanspaces.com',
@@ -593,8 +595,9 @@ class PDFSMVIF_PDF_Smart_Viewer_Widget extends Widget_Base {
             'w3.org',
             'ietf.org'
         );
+        // phpcs:enable PluginCheck.CodeAnalysis.Offloading.OffloadedContent
 
-        $parsed_url = parse_url($url);
+        $parsed_url = wp_parse_url($url);
         if (!isset($parsed_url['host'])) {
             return false;
         }
@@ -624,7 +627,7 @@ class PDFSMVIF_PDF_Smart_Viewer_Widget extends Widget_Base {
                 echo '<h3>' . esc_html__('Remote PDF Support - Premium Feature', 'pdf-smart-viewer-for-elementor') . '</h3>';
                 echo '<p>' . esc_html__('Embedding PDFs from external URLs (Google Drive, Dropbox, etc.) is a premium feature.', 'pdf-smart-viewer-for-elementor') . '</p>';
                 echo '<p><strong>' . esc_html__('Upgrade to Pro to enable this feature!', 'pdf-smart-viewer-for-elementor') . '</strong></p>';
-                echo '<a href="' . esc_url(admin_url('admin.php?page=pdf-smart-viewer-settings')) . '" class="button button-primary">' . esc_html__('Go to Settings', 'pdf-smart-viewer-for-elementor') . '</a>';
+                echo '<a href="' . esc_url(admin_url('options-general.php?page=elementor-pdf-smart-viewer')) . '" class="button button-primary">' . esc_html__('Go to Settings', 'pdf-smart-viewer-for-elementor') . '</a>';
                 echo '</div>';
                 return;
             }

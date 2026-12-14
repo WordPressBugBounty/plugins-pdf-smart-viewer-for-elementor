@@ -2,7 +2,7 @@
  * Elementor PDF Smart Viewer JavaScript
  *
  * @package ElementorPDFSmartViewer
- * @version 1.0.4
+ * @version 1.0.5
  */
 
 (function($) {
@@ -185,8 +185,10 @@
             window.addEventListener('resize', this.debouncedResize);
             
             // Fullscreen change events
-            document.addEventListener('fullscreenchange', () => {
-                this.handleFullscreenChange();
+            ['fullscreenchange', 'webkitfullscreenchange'].forEach((eventName) => {
+                document.addEventListener(eventName, () => {
+                    this.handleFullscreenChange();
+                });
             });
         }
         
@@ -710,16 +712,28 @@
         }
         
         enterFullscreen() {
-            if (this.container.requestFullscreen) {
-                this.container.requestFullscreen();
-            } else if (this.container.webkitRequestFullscreen) {
-                this.container.webkitRequestFullscreen();
-            } else if (this.container.msRequestFullscreen) {
-                this.container.msRequestFullscreen();
+            const el = this.container;
+            const request = el.requestFullscreen || el.webkitRequestFullscreen || el.msRequestFullscreen;
+            if (request) {
+                try {
+                    const result = request.call(el);
+                    if (result && typeof result.catch === 'function') {
+                        result.catch(() => this.setPseudoFullscreen(true));
+                    }
+                    return;
+                } catch (e) {
+                    // Fall through to the CSS fallback.
+                }
             }
+            // iPhone Safari has no element fullscreen: pin the viewer over the page instead.
+            this.setPseudoFullscreen(true);
         }
         
         exitFullscreen() {
+            if (this.isPseudoFullscreen) {
+                this.setPseudoFullscreen(false);
+                return;
+            }
             if (document.exitFullscreen) {
                 document.exitFullscreen();
             } else if (document.webkitExitFullscreen) {
@@ -728,32 +742,171 @@
                 document.msExitFullscreen();
             }
         }
-        
-        handleFullscreenChange() {
-            this.isFullscreen = !!document.fullscreenElement;
-            this.container.classList.toggle('epsv-fullscreen', this.isFullscreen);
-            
-            if (this.isFullscreen) {
-                this.renderCurrentPage();
-            }
+
+        setPseudoFullscreen(on) {
+            this.isPseudoFullscreen = on;
+            this.isFullscreen = on;
+            this.container.classList.toggle('epsv-fullscreen', on);
+            document.documentElement.classList.toggle('epsv-no-scroll', on);
+            this.renderCurrentPage();
         }
         
+        handleFullscreenChange() {
+            if (this.isPseudoFullscreen) {
+                return;
+            }
+            const fsElement = document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement;
+            this.isFullscreen = fsElement === this.container;
+            this.container.classList.toggle('epsv-fullscreen', this.isFullscreen);
+            this.renderCurrentPage();
+        }
+
         downloadPDF() {
+            const fileName = this.getFileNameFromUrl(this.pdfUrl);
+
+            // Same-site files: a plain download link works in every browser, mobile included.
+            if (!this.isRemoteUrl(this.pdfUrl) || !this.pdfDoc) {
+                this.triggerDownload(this.pdfUrl, fileName);
+                return;
+            }
+
+            // Remote files: the download attribute is ignored across origins, so save the
+            // bytes PDF.js already holds instead.
+            this.pdfDoc.getData()
+                .then((data) => {
+                    const blobUrl = URL.createObjectURL(new Blob([data], { type: 'application/pdf' }));
+                    this.triggerDownload(blobUrl, fileName);
+                    setTimeout(() => URL.revokeObjectURL(blobUrl), 60000);
+                })
+                .catch(() => {
+                    this.triggerDownload(this.pdfUrl, fileName);
+                });
+        }
+
+        triggerDownload(href, fileName) {
             const link = document.createElement('a');
-            link.href = this.pdfUrl;
-            link.download = this.getFileNameFromUrl(this.pdfUrl);
+            link.href = href;
+            link.download = fileName;
+            link.rel = 'noopener';
+            link.style.display = 'none';
             document.body.appendChild(link);
             link.click();
             document.body.removeChild(link);
         }
-        
+
         printPDF() {
-            const printWindow = window.open(this.pdfUrl, '_blank');
-            if (printWindow) {
-                printWindow.onload = function() {
-                    printWindow.print();
-                };
+            // Without a loaded document there is nothing to render: open the file so the
+            // browser's own viewer can print it. This runs inside the tap, so it is not blocked.
+            if (!this.pdfDoc) {
+                window.open(this.pdfUrl, '_blank', 'noopener');
+                return;
             }
+
+            if (this.isPreparingPrint) {
+                return;
+            }
+            this.isPreparingPrint = true;
+            this.setButtonBusy(this.printBtn, true);
+
+            // Print the pages PDF.js renders. Opening the PDF in a popup and calling print()
+            // from its onload does not work on iOS or Android, and popups get blocked.
+            this.renderPagesForPrint()
+                .then((images) => {
+                    this.printImages(images);
+                })
+                .catch((error) => {
+                    console.error('Error preparing PDF for print:', error);
+                    window.open(this.pdfUrl, '_blank', 'noopener');
+                })
+                .then(() => {
+                    this.isPreparingPrint = false;
+                    this.setButtonBusy(this.printBtn, false);
+                });
+        }
+
+        renderPagesForPrint() {
+            const total = this.pdfDoc.numPages;
+            // Keep memory in check on phones for long documents.
+            const scale = total > 50 ? 1.5 : 2;
+            const images = [];
+
+            const renderPage = (pageNumber) => {
+                return this.pdfDoc.getPage(pageNumber).then((page) => {
+                    const viewport = page.getViewport({ scale });
+                    const canvas = document.createElement('canvas');
+                    canvas.width = Math.floor(viewport.width);
+                    canvas.height = Math.floor(viewport.height);
+                    const ctx = canvas.getContext('2d');
+                    ctx.fillStyle = '#ffffff';
+                    ctx.fillRect(0, 0, canvas.width, canvas.height);
+                    return page.render({ canvasContext: ctx, viewport }).promise.then(() => {
+                        return new Promise((resolve) => {
+                            canvas.toBlob((blob) => {
+                                images.push(blob ? URL.createObjectURL(blob) : canvas.toDataURL('image/png'));
+                                canvas.width = 0;
+                                canvas.height = 0;
+                                resolve();
+                            }, 'image/png');
+                        });
+                    });
+                });
+            };
+
+            let chain = Promise.resolve();
+            for (let i = 1; i <= total; i++) {
+                chain = chain.then(() => renderPage(i));
+            }
+            return chain.then(() => images);
+        }
+
+        printImages(images) {
+            // Clear anything left over from an earlier print.
+            document.querySelectorAll('.epsv-print-root').forEach((el) => el.remove());
+            document.documentElement.classList.remove('epsv-printing');
+
+            const root = document.createElement('div');
+            root.className = 'epsv-print-root';
+            // Lives only as long as the print root, so the site's own print margins are untouched.
+            const pageStyle = document.createElement('style');
+            pageStyle.textContent = '@page { margin: 0; }';
+            root.appendChild(pageStyle);
+            images.forEach((src) => {
+                const img = document.createElement('img');
+                img.src = src;
+                img.alt = '';
+                root.appendChild(img);
+            });
+            document.body.appendChild(root);
+            document.documentElement.classList.add('epsv-printing');
+
+            const cleanup = () => {
+                window.removeEventListener('afterprint', cleanup);
+                document.documentElement.classList.remove('epsv-printing');
+                root.remove();
+                images.forEach((src) => {
+                    if (src.indexOf('blob:') === 0) {
+                        URL.revokeObjectURL(src);
+                    }
+                });
+            };
+            window.addEventListener('afterprint', cleanup);
+
+            const imgs = Array.prototype.slice.call(root.querySelectorAll('img'));
+            Promise.all(imgs.map((img) => img.complete ? Promise.resolve() : new Promise((resolve) => {
+                img.onload = resolve;
+                img.onerror = resolve;
+            }))).then(() => {
+                window.print();
+            });
+        }
+
+        setButtonBusy(button, busy) {
+            if (!button) {
+                return;
+            }
+            button.disabled = busy;
+            button.classList.toggle('epsv-busy', busy);
+            button.setAttribute('aria-busy', busy ? 'true' : 'false');
         }
         
         updatePageInfo() {
@@ -863,7 +1016,11 @@
     $(document).ready(function() {
         const containers = document.querySelectorAll('.epsv-container');
         containers.forEach(container => {
-            new PDFSmartViewer(container);
+            // Elementor's element_ready hook may start the same viewer too: start each one once,
+            // or every button fires twice.
+            if (!container.epsvInstance) {
+                container.epsvInstance = new PDFSmartViewer(container);
+            }
         });
     });
     

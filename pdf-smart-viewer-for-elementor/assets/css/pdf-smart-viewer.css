@@ -2,7 +2,7 @@
  * Elementor PDF Smart Viewer Styles
  *
  * @package ElementorPDFSmartViewer
- * @version 1.0.0
+ * @version 1.0.5
  */
 
 .epsv-container {
@@ -26,7 +26,7 @@
     min-height: 0;
     position: relative;
     width: 100%;
-    height: calc(100% - 60px);
+    height: auto;
     overflow: auto;
     background: #fff;
     overflow-x: hidden;
@@ -142,6 +142,8 @@
     flex-wrap: wrap;
     gap: 10px;
     margin-top: auto;
+    /* Never let a short container squeeze the buttons out of view: the page area shrinks instead. */
+    flex: 0 0 auto;
 }
 .epsv-controls-left, .epsv-controls-center, .epsv-controls-right {
     display: flex;
@@ -225,33 +227,49 @@
     position: fixed;
     top: 0;
     left: 0;
-    width: 100vw;
-    height: 100vh;
+    /* Beat the widget's own Height setting while fullscreen. */
+    width: 100vw !important;
+    height: 100vh !important;
+    height: 100dvh !important;
     z-index: 999999;
     border-radius: 0;
+    margin: 0;
 }
 
 .epsv-container.epsv-fullscreen .epsv-viewer {
-    height: calc(100vh - 60px);
+    /* Flex sizing leaves room for the controls, which take two rows on phones. */
+    height: auto;
 }
 
 /* Responsive design */
 @media (max-width: 768px) {
+    /* Two rows: page navigation on top, zoom and file actions below. Three stacked rows
+       pushed download and print out of view in shorter viewers. */
     .epsv-controls {
-        flex-direction: column;
-        gap: 15px;
-        padding: 15px;
-    }
-    
-    .epsv-controls-left,
-    .epsv-controls-center,
-    .epsv-controls-right {
-        width: 100%;
-        justify-content: center;
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 10px;
+        padding: 10px;
     }
     
     .epsv-controls-center {
         order: -1;
+        flex: 1 1 100%;
+        justify-content: center;
+    }
+    
+    .epsv-controls-left,
+    .epsv-controls-right {
+        flex: 1 1 auto;
+        width: auto;
+    }
+    
+    .epsv-controls-left {
+        justify-content: flex-start;
+    }
+    
+    .epsv-controls-right {
+        justify-content: flex-end;
     }
     
     .epsv-btn {
@@ -289,8 +307,49 @@
     }
 }
 
+html.epsv-no-scroll,
+html.epsv-no-scroll body {
+    overflow: hidden;
+}
+
+.epsv-btn.epsv-busy {
+    cursor: progress;
+    opacity: 0.7;
+}
+
+/* Pages prepared by the Print button */
+.epsv-print-root {
+    display: none;
+}
+
 /* Print styles */
 @media print {
+    html.epsv-printing body > *:not(.epsv-print-root) {
+        display: none !important;
+    }
+
+    html.epsv-printing .epsv-print-root {
+        display: block !important;
+    }
+
+    /* One PDF page per sheet, scaled to fit whatever paper the user picks. */
+    .epsv-print-root img {
+        display: block;
+        width: 100%;
+        height: 100vh;
+        object-fit: contain;
+        margin: 0;
+        page-break-inside: avoid;
+        break-inside: avoid;
+        page-break-after: always;
+        break-after: page;
+    }
+
+    .epsv-print-root img:last-child {
+        page-break-after: auto;
+        break-after: auto;
+    }
+
     .epsv-controls {
         display: none;
     }

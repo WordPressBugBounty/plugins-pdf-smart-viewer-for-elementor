@@ -2,9 +2,9 @@
 Contributors: deknows
 Tags: elementor, pdf, viewer, zoom, responsive
 Requires at least: 5.0
-Tested up to: 6.8
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.4
+Stable tag: 1.0.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -96,6 +96,16 @@ Yes, the plugin includes full keyboard navigation support for accessibility.
 
 == Changelog ==
 
+= 1.0.5 =
+* Fixed: the Download and Print buttons were cut off on phones when the viewer had a set height. Controls now take two rows on small screens and never get squeezed out of view.
+* Fixed: Print now works on iPhone and Android. It prints the rendered pages through the browser's print dialog instead of opening a popup.
+* Fixed: Download now saves PDFs that load from another site instead of opening them.
+* Fixed: the viewer started twice on Elementor pages, so each tap ran twice: Print opened two tabs and every page drew twice.
+* Fixed: Fullscreen now works on iPhone, where browsers have no element fullscreen.
+* Fixed: the Go to Settings button pointed to a page that does not exist.
+* Code updated to pass the current WordPress.org Plugin Check.
+* Tested with WordPress 7.2 and Elementor 4.4.
+
 = 1.0.3 =
 * **BLINK FIX**: Completely eliminated the visual blink/flash when loading first page in incognito mode
 * Canvas is now hidden during first page rendering and only shown when properly oriented
@@ -128,6 +138,9 @@ Yes, the plugin includes full keyboard navigation support for accessibility.
 Need help? Contact us at [deknows.com](https://deknows.com)
 
 == Upgrade Notice ==
+
+= 1.0.5 =
+Fixes the Download and Print buttons on mobile, and Print opening two tabs.
 
 = 1.0.3 =
 Major fix for incognito mode - eliminates visual blink when loading PDFs.

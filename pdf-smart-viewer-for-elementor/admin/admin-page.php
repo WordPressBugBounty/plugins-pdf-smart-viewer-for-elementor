@@ -33,14 +33,14 @@ if (isset($_POST['pdfsmvif_save_settings']) &&
 }
 
 // Get current settings
-$default_zoom = get_option('pdfsmvif_default_zoom', '1');
-$enable_download = get_option('pdfsmvif_enable_download', '1');
-$enable_fullscreen = get_option('pdfsmvif_enable_fullscreen', '1');
-$enable_print = get_option('pdfsmvif_enable_print', '1');
-$enable_zoom_controls = get_option('pdfsmvif_enable_zoom_controls', '1');
-$enable_page_info = get_option('pdfsmvif_enable_page_info', '1');
-$enable_remote_pdfs = get_option('pdfsmvif_enable_remote_pdfs', '1');
-$default_height = get_option('pdfsmvif_default_height', '100%');
+$pdfsmvif_default_zoom = get_option('pdfsmvif_default_zoom', '1');
+$pdfsmvif_enable_download = get_option('pdfsmvif_enable_download', '1');
+$pdfsmvif_enable_fullscreen = get_option('pdfsmvif_enable_fullscreen', '1');
+$pdfsmvif_enable_print = get_option('pdfsmvif_enable_print', '1');
+$pdfsmvif_enable_zoom_controls = get_option('pdfsmvif_enable_zoom_controls', '1');
+$pdfsmvif_enable_page_info = get_option('pdfsmvif_enable_page_info', '1');
+$pdfsmvif_enable_remote_pdfs = get_option('pdfsmvif_enable_remote_pdfs', '1');
+$pdfsmvif_default_height = get_option('pdfsmvif_default_height', '100%');
 ?>
 
 <div class="wrap">
@@ -58,13 +58,13 @@ $default_height = get_option('pdfsmvif_default_height', '100%');
                         </th>
                         <td>
                             <select name="pdfsmvif_default_zoom" id="pdfsmvif_default_zoom">
-                                <option value="0.25" <?php selected($default_zoom, '0.25'); ?>><?php esc_html_e('25%', 'pdf-smart-viewer-for-elementor'); ?></option>
-                                <option value="0.5" <?php selected($default_zoom, '0.5'); ?>><?php esc_html_e('50%', 'pdf-smart-viewer-for-elementor'); ?></option>
-                                <option value="0.75" <?php selected($default_zoom, '0.75'); ?>><?php esc_html_e('75%', 'pdf-smart-viewer-for-elementor'); ?></option>
-                                <option value="1" <?php selected($default_zoom, '1'); ?>><?php esc_html_e('100%', 'pdf-smart-viewer-for-elementor'); ?></option>
-                                <option value="1.25" <?php selected($default_zoom, '1.25'); ?>><?php esc_html_e('125%', 'pdf-smart-viewer-for-elementor'); ?></option>
-                                <option value="1.5" <?php selected($default_zoom, '1.5'); ?>><?php esc_html_e('150%', 'pdf-smart-viewer-for-elementor'); ?></option>
-                                <option value="2" <?php selected($default_zoom, '2'); ?>><?php esc_html_e('200%', 'pdf-smart-viewer-for-elementor'); ?></option>
+                                <option value="0.25" <?php selected($pdfsmvif_default_zoom, '0.25'); ?>><?php esc_html_e('25%', 'pdf-smart-viewer-for-elementor'); ?></option>
+                                <option value="0.5" <?php selected($pdfsmvif_default_zoom, '0.5'); ?>><?php esc_html_e('50%', 'pdf-smart-viewer-for-elementor'); ?></option>
+                                <option value="0.75" <?php selected($pdfsmvif_default_zoom, '0.75'); ?>><?php esc_html_e('75%', 'pdf-smart-viewer-for-elementor'); ?></option>
+                                <option value="1" <?php selected($pdfsmvif_default_zoom, '1'); ?>><?php esc_html_e('100%', 'pdf-smart-viewer-for-elementor'); ?></option>
+                                <option value="1.25" <?php selected($pdfsmvif_default_zoom, '1.25'); ?>><?php esc_html_e('125%', 'pdf-smart-viewer-for-elementor'); ?></option>
+                                <option value="1.5" <?php selected($pdfsmvif_default_zoom, '1.5'); ?>><?php esc_html_e('150%', 'pdf-smart-viewer-for-elementor'); ?></option>
+                                <option value="2" <?php selected($pdfsmvif_default_zoom, '2'); ?>><?php esc_html_e('200%', 'pdf-smart-viewer-for-elementor'); ?></option>
                             </select>
                             <p class="description"><?php esc_html_e('Default zoom level when the PDF viewer loads.', 'pdf-smart-viewer-for-elementor'); ?></p>
                         </td>
@@ -75,7 +75,7 @@ $default_height = get_option('pdfsmvif_default_height', '100%');
                             <label for="pdfsmvif_default_height"><?php esc_html_e('Default Height', 'pdf-smart-viewer-for-elementor'); ?></label>
                         </th>
                         <td>
-                            <input type="text" name="pdfsmvif_default_height" id="pdfsmvif_default_height" value="<?php echo esc_attr($default_height); ?>" class="regular-text" />
+                            <input type="text" name="pdfsmvif_default_height" id="pdfsmvif_default_height" value="<?php echo esc_attr($pdfsmvif_default_height); ?>" class="regular-text" />
                             <p class="description"><?php esc_html_e('Default height for the PDF viewer (e.g., 100%, 600px, 80vh).', 'pdf-smart-viewer-for-elementor'); ?></p>
                         </td>
                     </tr>
@@ -85,27 +85,27 @@ $default_height = get_option('pdfsmvif_default_height', '100%');
                         <td>
                             <fieldset>
                                 <label>
-                                    <input type="checkbox" name="pdfsmvif_enable_download" value="1" <?php checked($enable_download, '1'); ?> />
+                                    <input type="checkbox" name="pdfsmvif_enable_download" value="1" <?php checked($pdfsmvif_enable_download, '1'); ?> />
                                     <?php esc_html_e('Enable download button by default', 'pdf-smart-viewer-for-elementor'); ?>
                                 </label><br>
                                 
                                 <label>
-                                    <input type="checkbox" name="pdfsmvif_enable_fullscreen" value="1" <?php checked($enable_fullscreen, '1'); ?> />
+                                    <input type="checkbox" name="pdfsmvif_enable_fullscreen" value="1" <?php checked($pdfsmvif_enable_fullscreen, '1'); ?> />
                                     <?php esc_html_e('Enable fullscreen button by default', 'pdf-smart-viewer-for-elementor'); ?>
                                 </label><br>
                                 
                                 <label>
-                                    <input type="checkbox" name="pdfsmvif_enable_print" value="1" <?php checked($enable_print, '1'); ?> />
+                                    <input type="checkbox" name="pdfsmvif_enable_print" value="1" <?php checked($pdfsmvif_enable_print, '1'); ?> />
                                     <?php esc_html_e('Enable print button by default', 'pdf-smart-viewer-for-elementor'); ?>
                                 </label><br>
                                 
                                 <label>
-                                    <input type="checkbox" name="pdfsmvif_enable_zoom_controls" value="1" <?php checked($enable_zoom_controls, '1'); ?> />
+                                    <input type="checkbox" name="pdfsmvif_enable_zoom_controls" value="1" <?php checked($pdfsmvif_enable_zoom_controls, '1'); ?> />
                                     <?php esc_html_e('Enable zoom controls by default', 'pdf-smart-viewer-for-elementor'); ?>
                                 </label><br>
                                 
                                 <label>
-                                    <input type="checkbox" name="pdfsmvif_enable_page_info" value="1" <?php checked($enable_page_info, '1'); ?> />
+                                    <input type="checkbox" name="pdfsmvif_enable_page_info" value="1" <?php checked($pdfsmvif_enable_page_info, '1'); ?> />
                                     <?php esc_html_e('Show page information by default', 'pdf-smart-viewer-for-elementor'); ?>
                                 </label>
                             </fieldset>

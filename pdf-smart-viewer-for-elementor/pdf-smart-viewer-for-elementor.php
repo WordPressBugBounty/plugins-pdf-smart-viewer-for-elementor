@@ -3,9 +3,8 @@
  * Plugin Name: PDF Smart Viewer for Elementor
  * Plugin URI: https://deknows.com/pdf-smart-viewer-elementor
  * Description: A powerful and customizable PDF viewer widget for Elementor with advanced features like zoom controls, fullscreen mode, download options, and responsive design.
- * Version: 1.0.4
+ * Version: 1.0.5
  * Requires at least: 5.0
- * Tested up to: 6.8
  * Requires PHP: 7.4
  * Requires Plugins: elementor
  * Author: Deknows
@@ -26,7 +25,7 @@ if (!defined('ABSPATH')) {
 }
 
 // Define plugin constants
-define('PDFSMVIF_VERSION', '1.0.4');
+define('PDFSMVIF_VERSION', '1.0.5');
 define('PDFSMVIF_PLUGIN_FILE', __FILE__);
 define('PDFSMVIF_PLUGIN_DIR', plugin_dir_path(__FILE__));
 define('PDFSMVIF_PLUGIN_URL', plugin_dir_url(__FILE__));
@@ -329,7 +328,7 @@ class PDFSMVIF_PDF_Smart_Viewer {
         ));
 
         if (is_wp_error($response)) {
-            wp_die('Failed to fetch PDF: ' . $response->get_error_message());
+            wp_die(esc_html('Failed to fetch PDF: ' . $response->get_error_message()));
         }
 
         $status_code = wp_remote_retrieve_response_code($response);
@@ -347,12 +346,12 @@ class PDFSMVIF_PDF_Smart_Viewer {
             ));
             
             if (is_wp_error($fallback_response)) {
-                wp_die('Failed to fetch PDF with fallback: ' . $fallback_response->get_error_message());
+                wp_die(esc_html('Failed to fetch PDF with fallback: ' . $fallback_response->get_error_message()));
             }
             
             $fallback_status = wp_remote_retrieve_response_code($fallback_response);
             if ($fallback_status !== 200) {
-                wp_die('HTTP Error: ' . $status_code . ' (fallback also failed: ' . $fallback_status . ')');
+                wp_die(esc_html('HTTP Error: ' . $status_code . ' (fallback also failed: ' . $fallback_status . ')'));
             }
             
             $response = $fallback_response;
@@ -387,8 +386,8 @@ class PDFSMVIF_PDF_Smart_Viewer {
             header('Last-Modified: ' . $last_modified);
         }
 
-        // Output the PDF content
-        echo $body;
+        // Output the PDF content: raw binary bytes, so escaping would corrupt the file.
+        echo $body; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
         exit;
     }
 
